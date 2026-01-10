@@ -1,0 +1,105 @@
+{
+	"info": {
+		"_postman_id": "69b3deef-4397-4a7d-b223-37c6e9f5b728",
+		"name": "SpringSecurity-Keycloak-CC",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "43785271",
+		"_collection_link": "https://sumitmittal-7541663.postman.co/workspace/Sumit-Mittal's-Workspace~4b525d04-b28b-4f2a-85d7-aaa41d45e492/collection/43785271-69b3deef-4397-4a7d-b223-37c6e9f5b728?action=share&source=collection_link&creator=43785271"
+	},
+	"item": [
+		{
+			"name": "-- AccessToken_ClientCredentials -- Copy",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "client_credentials",
+							"type": "text"
+						},
+						{
+							"key": "client_id",
+							"value": "sumitbank-callcenter-cc",
+							"type": "text"
+						},
+						{
+							"key": "client_secret",
+							"value": "rKiEC6bn4lpcJAE7i2cK5lUiJ3tPVkZV",
+							"type": "text"
+						},
+						{
+							"key": "scope",
+							"value": "openid email profile",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:7080/realms/sumitbankdev/protocol/openid-connect/token",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "7080",
+					"path": [
+						"realms",
+						"sumitbankdev",
+						"protocol",
+						"openid-connect",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "sindetails",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI1SkhZTThHTVFrUm1WMDd6Z0F3SVdiRXpGangybGo4MlNyR1pweGI0M0F3In0.eyJleHAiOjE3NjgwNzAyNjgsImlhdCI6MTc2ODA2OTk2OCwianRpIjoidHJydGNjOjZkMmU4NmU5LWY2YWYtNjBjYS00NDk1LWI3YzAyNTMyNWNiMiIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6NzA4MC9yZWFsbXMvc3VtaXRiYW5rZGV2IiwiYXVkIjoiYWNjb3VudCIsInN1YiI6ImNmYThjYzJiLTRkMjYtNDA1NC1iZjIxLWRkMjVjODI5YjZmZSIsInR5cCI6IkJlYXJlciIsImF6cCI6InN1bWl0YmFuay1jYWxsY2VudGVyLWNjIiwiYWNyIjoiMSIsImFsbG93ZWQtb3JpZ2lucyI6WyIvKiJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsiZGVmYXVsdC1yb2xlcy1zdW1pdGJhbmtkZXYiLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIiwiVVNFUiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsImNsaWVudEhvc3QiOiIxNzIuMTcuMC4xIiwicHJlZmVycmVkX3VzZXJuYW1lIjoic2VydmljZS1hY2NvdW50LXN1bWl0YmFuay1jYWxsY2VudGVyLWNjIiwiY2xpZW50QWRkcmVzcyI6IjE3Mi4xNy4wLjEiLCJjbGllbnRfaWQiOiJzdW1pdGJhbmstY2FsbGNlbnRlci1jYyJ9.IILBStGNtsLEIqLeseXoeVX6MZgYk_X_-1wDlkZehxDrnrj33K3-w2WT-pBeZbX35JHlhAzeOiJS3p1DT1sV-cSGih25oWHJhTVqvfAu-l415eQpPuekoi7Soaz9hyNixm6aaFDRuxpIOAFJQk0XtggtnCmDlbeadp9I0g09x16qyd5TS3GJInepDlsaqke_JoqK-2t15Obp-gosvsG_SNtcHAWFai5WpPDi9V3uywZkPINRrjy_X6ZZFhu6dusyhr6rGgud6ewqQDqgIbh3OxBAwSjQMVLcYBSYOSrgUjseOiBWJB2KPSiGVJrVK4By5nISuw_13IzpHwZ7UNhsBA",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/sindetails",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"sindetails"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "contactdetails",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/contactdetails",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"contactdetails"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

@@ -22,8 +22,13 @@ public class SecureController {
             System.out.println(oauth2AToken.getName());
 
         // if login through keycloak
-        if(authentication instanceof JwtAuthenticationToken jwtAToken)
-            System.out.println(jwtAToken.getToken().getClaim("client_id").toString());
+        if(authentication instanceof JwtAuthenticationToken jwtAToken){
+            // if client credential flow
+            //System.out.println(jwtAToken.getToken().getClaim("client_id").toString());
+
+            // if authorization code flow
+            System.out.println(jwtAToken.getToken().getClaim("email").toString());
+        }
 
         return ResponseEntity.ok("Hello user, I am a secured page. Your sin number is active.");
     }

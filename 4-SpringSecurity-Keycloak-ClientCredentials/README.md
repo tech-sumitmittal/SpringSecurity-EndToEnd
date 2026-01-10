@@ -48,15 +48,20 @@ Compared to social login providers:
 ## <span style="color: green">Architecture Overview</span>
 
 ```
-┌────────────┐          CC        ┌──────────────┐
-│  Postman   │ ─────────────────> │  AuthServer  │
-│ (Client)   │                    │  (Keycloak)  │
-└────────────┘                    └──────────────┘
 
-┌────────────┐     AT(JWT)        ┌──────────────────┐
-│  Postman   │ ─────────────────> │  Resource Server │
-│ (Client)   │                    │ (Spring Boot API)│
-└────────────┘                    └──────────────────┘
+┌────────────┐         CC         ┌──────────────┐
+│  Postman   │ ─────────────────> │  AuthServer  │
+│ (Client)   │ <───────────────── │  (Keycloak)  │
+└────────────┘                    └──────────────┘
+      │           
+      │ Access Token (JWT)
+      │
+      ▼
+┌───────────────────┐
+│  Resource Server  │
+│ (Spring Boot API) │
+└───────────────────┘
+
 
 CC means client credentials (clientId and clientSecret)
 AT means Access Token which is in JWT format (as it contains authorities as well)
@@ -96,17 +101,18 @@ Authentication flow    : Service accounts roles
 
 
 ### 4. Create Realm Roles and assign it to the client
+Realm roles -> Create role
 ```
 USER
 ADMIN
 ACCOUNTS
 CARDS
 LOANS
-
-
-Clients → sumitbank-callcenter-cc → Service Account Roles -> Realm roles
-Assign: USER (and others as needed)
 ```
+
+Clients → sumitbank-callcenter-cc → Service Account Roles -> Realm roles <br/>
+Assign: USER (and others as needed)
+
 
 ---
 
@@ -201,16 +207,21 @@ jwtConfigurer.jwtAuthenticationConverter(jwtAuthenticationConverter)));
  
 ### Step 1: Get Access Token from Keycloak
 
+
+![img.png](src/main/resources/static/img.png)
+
+<br/>
+
 ```
 POST http://localhost:7080/realms/sumitbankdev/protocol/openid-connect/token
 ```
 
 Form parameters:
-
 ```
+grant_type= client_credentials
 client_id= sumitbank-callcenter-cc
 client_secret= <client-secret>
-grant_type= client_credentials
+scope= openid email profile
 ```
 
 <br/>
@@ -244,4 +255,3 @@ GET http://localhost:8080/contactdetails
 - Implements **Client Credentials flow**
 - Secures APIs using **JWT access tokens**
 - Stateless, scalable, and production-ready
-- No deprecated Keycloak adapters

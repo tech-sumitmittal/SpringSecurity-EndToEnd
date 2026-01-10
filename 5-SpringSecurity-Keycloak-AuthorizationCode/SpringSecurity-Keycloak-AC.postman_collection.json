@@ -1,0 +1,153 @@
+{
+	"info": {
+		"_postman_id": "7ebe52ca-4760-4070-8bb8-e0b499631c84",
+		"name": "SpringSecurity-Keycloak-AC",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "43785271",
+		"_collection_link": "https://sumitmittal-7541663.postman.co/workspace/Sumit-Mittal's-Workspace~4b525d04-b28b-4f2a-85d7-aaa41d45e492/collection/43785271-7ebe52ca-4760-4070-8bb8-e0b499631c84?action=share&source=collection_link&creator=43785271"
+	},
+	"item": [
+		{
+			"name": "-- AccessToken_AuthorizationCode -- Copy",
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "state",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "clientSecret",
+							"value": "IqukVE15M25Wo6jzIm8zHgYhMurLEppi",
+							"type": "string"
+						},
+						{
+							"key": "accessTokenUrl",
+							"value": "http://localhost:7080/realms/sumitbankdev/protocol/openid-connect/token",
+							"type": "string"
+						},
+						{
+							"key": "authUrl",
+							"value": "http://localhost:7080/realms/sumitbankdev/protocol/openid-connect/auth",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						},
+						{
+							"key": "clientId",
+							"value": "sumitbank-callcenter-ac",
+							"type": "string"
+						},
+						{
+							"key": "useBrowser",
+							"value": true,
+							"type": "boolean"
+						},
+						{
+							"key": "grant_type",
+							"value": "authorization_code",
+							"type": "string"
+						},
+						{
+							"key": "tokenName",
+							"value": "authorizationcode_accesstoken",
+							"type": "string"
+						},
+						{
+							"key": "client_authentication",
+							"value": "body",
+							"type": "string"
+						},
+						{
+							"key": "scope",
+							"value": "openid email profile",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "authorization_code",
+							"type": "text"
+						},
+						{
+							"key": "client_id",
+							"value": "sumitbank-callcenter-ac",
+							"type": "text"
+						},
+						{
+							"key": "client_secret",
+							"value": "ETKrMS4wya8Z41Jovv2nvmWxMDsAaA7e",
+							"type": "text"
+						},
+						{
+							"key": "scope",
+							"value": "openid email profile",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": ""
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "sindetails",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI1SkhZTThHTVFrUm1WMDd6Z0F3SVdiRXpGangybGo4MlNyR1pweGI0M0F3In0.eyJleHAiOjE3NjgwNzE0NzksImlhdCI6MTc2ODA3MTE3OSwiYXV0aF90aW1lIjoxNzY4MDcwMzM4LCJqdGkiOiJvbnJ0YWM6NmFjODJmZWItZjQwMy01NDQ2LTY1ZjMtMjA0YTIzOWQ4Nzk3IiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo3MDgwL3JlYWxtcy9zdW1pdGJhbmtkZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiNjY5ZTI1YTEtMjlkYy00YzRiLTk2NzgtYWEyNjI2ZDMyYWIzIiwidHlwIjoiQmVhcmVyIiwiYXpwIjoic3VtaXRiYW5rLWNhbGxjZW50ZXItYWMiLCJzaWQiOiI4M2NmNzkyMS00ZDQ1LTgyNWEtMmZmMC05MTNmOWVmYWY2NGMiLCJhY3IiOiIwIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbImRlZmF1bHQtcm9sZXMtc3VtaXRiYW5rZGV2Iiwib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiIsIlVTRVIiXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6Im9wZW5pZCBwcm9maWxlIGVtYWlsIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsIm5hbWUiOiJIYXBweSBQb3J3YWwiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJoYXBweS5wb3J3YWxAZ21haWwuY29tIiwiZ2l2ZW5fbmFtZSI6IkhhcHB5IiwiZmFtaWx5X25hbWUiOiJQb3J3YWwiLCJlbWFpbCI6ImhhcHB5LnBvcndhbEBnbWFpbC5jb20ifQ.eIM60oLeBAkaBszQgdVmF7Jo9fPA41AI3_EkqztijfFExEIuJXn0TIZ_qdRcXywdl3nq9vGsHoIzfu_D4vTfyy6TDL6ZaWOKGWy62woRGuSwWK-15ancfWEnCnW-n19iN0DY849f_caADWZy8byWcGaMWZM7ZQWXkicHcfD9vVcPcYgJW3l2CtBVlGqYSYpoWIBhypiN28JfF2xYaFeMF5ZCp3r3vRtCpNFx1IKrxKUA5CRfGY97pU634o5qGDcbeFuKkz0zfLnbpnIkR_K2y30Oo6UnqDOIbqc0w9z-aqyt2SS5xWPZzlajiyH4KeWvGnUSbu740pWCXKxcelOZ2Q",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/sindetails",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"sindetails"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "contactdetails",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/contactdetails",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"contactdetails"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
